@@ -13,6 +13,7 @@ namespace BlazorSozluk.Infrastructure.Persistence.EntityConfiguration
     {
         public override void Configure(EntityTypeBuilder<EmailConfirmation> builder)
         {
+            base.Configure(builder);
             builder.ToTable("emailConfirmation", Context.BlazorSozlukContext.DEFAULT_SCHEMA);
         }
     }

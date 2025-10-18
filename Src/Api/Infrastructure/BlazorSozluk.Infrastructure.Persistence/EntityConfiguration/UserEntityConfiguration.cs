@@ -13,6 +13,8 @@ namespace BlazorSozluk.Infrastructure.Persistence.EntityConfiguration
     {
         public override void Configure(EntityTypeBuilder<User> builder)
         {
+            base.Configure(builder);
+
             builder.ToTable("user", Context.BlazorSozlukContext.DEFAULT_SCHEMA);
         }
     }

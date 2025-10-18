@@ -23,7 +23,8 @@ namespace BlazorSozluk.Infrastructure.Persistence.EntityConfiguration.Entry
 
             builder.HasOne(i => i.CreatedUser)
                 .WithMany(i => i.EntryFavorites)
-                .HasForeignKey(i => i.EntryId);
+                .HasForeignKey(i => i.CreatedById)
+                .OnDelete(DeleteBehavior.Restrict);
 
         }
     }

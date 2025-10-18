@@ -13,6 +13,10 @@ namespace BlazorSozluk.Infrastructure.Persistence.Context
     {
         //Server=localhost;Database=master;Trusted_Connection=True;
         public const string DEFAULT_SCHEMA = "dbo";
+        public BlazorSozlukContext()
+        {
+            
+        }
         public BlazorSozlukContext(DbContextOptions options) : base(options)
         {
         }
@@ -24,6 +28,22 @@ namespace BlazorSozluk.Infrastructure.Persistence.Context
         public DbSet<EntryCommentVote> EntryCommentVotes { get; set; }
         public DbSet<EntryCommentFavorite> EntryCommentFavorites { get; set; }
         public DbSet<EmailConfirmation> EmailConfirmation { get; set; }
+
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
+            if(!optionsBuilder.IsConfigured)
+            {
+                var connString = "Server=127.0.0.1,1433;Database=BlazorSozlukDb;User Id=bilal;Password=AnotherStrong!123;TrustServerCertificate=True;";
+
+                optionsBuilder.UseSqlServer(connString, sqlOptions =>
+                {
+                    sqlOptions.EnableRetryOnFailure();
+                });
+
+            }
+            base.OnConfiguring(optionsBuilder);
+        }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());

@@ -20,6 +20,8 @@ namespace BlazorSozluk.Infrastructure.Persistence.EntityConfiguration.Entry
             builder.HasOne(i => i.Entry)
                 .WithMany(i => i.EntryVotes)
                 .HasForeignKey(i => i.EntryId);
+
+
         }
     }
 }

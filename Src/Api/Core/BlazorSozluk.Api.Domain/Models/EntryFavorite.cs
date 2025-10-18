@@ -7,6 +7,5 @@
 
         public virtual Entry Entry { get; set; }
         public virtual User CreatedUser { get; set; }
-        public object CreatedBy { get; set; }
     }
 }
